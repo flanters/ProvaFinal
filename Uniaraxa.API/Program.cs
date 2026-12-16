@@ -1,14 +1,13 @@
 using Uniaraxa.Infra.Context;
 using Microsoft.Data.Sqlite;
 using Uniaraxa.Domain.Interfaces;
+using Dapper;
 using System.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddScoped<IJogoRepository, JogoRepository>();
-builder.Services.AddScoped<IJogoService, JogoService>();
 builder.Services.AddScoped<IDbConnection>(sp => new SqliteConnection(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var config = new SqliteConnectionStringBuilder(
@@ -26,6 +25,8 @@ builder.Services.AddSingleton(context);
 builder.Services.AddSingleton<DatabaseInitializer>();
 
 // ALUNO: registrar interfaces e implementações de repositórios e serviços aqui.
+IServiceCollection serviceCollection = builder.Services.AddScoped<ICartasRepository, CartasRepository>();
+builder.Services.AddScoped<CartasServices, ICartasServices>();
 
 var app = builder.Build();
 app.Services.GetRequiredService<DatabaseInitializer>().Initialize();

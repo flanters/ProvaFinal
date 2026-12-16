@@ -12,15 +12,14 @@ public sealed class DatabaseInitializer(DbContext context)
         // EXEMPLO: adapte o SQL às tabelas do enunciado.
         
         connection.Execute(@"
-            CREATE TABLE IF NOT EXISTS Jogo (
+            CREATE TABLE IF NOT EXISTS Carta (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                Titulo TEXT NOT NULL,
-                Genero TEXT NOT NULL,
-                AnoLancamento INTEGER NOT NULL,
-                Desenvolvedora TEXT NOT NULL,
-                Preco REAL NOT NULL,
-                Ativo INTEGER NOT NULL
-            );
+                NomeCrianca TEXT NOT NULL,
+                Cidade TEXT NOT NULL,
+                Idade INTEGER NOT NULL,
+                PresenteDesejado TEXT NOT NULL,
+                Mensagem TEXT NOT NULL
+                );
         ");
         
 

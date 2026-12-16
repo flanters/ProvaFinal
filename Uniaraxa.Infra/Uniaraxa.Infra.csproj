@@ -5,10 +5,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Repositories\JogoRepository.cs" />
+    <Compile Remove="Repositories\CartasRepository.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Repositories\JogoRepository.cs" />
+    <None Include="Repositories\CartasRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Uniaraxa.Domain/Uniaraxa.Domain.csproj" />

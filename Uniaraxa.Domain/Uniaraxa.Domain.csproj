@@ -5,11 +5,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Entities\Jogo.cs" />
-    <Compile Remove="Interfaces\IJogoRepository.cs" />
+    <Compile Remove="Entities\Carta.cs" />
+    <Compile Remove="Interfaces\ICartasRepository.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Entities\Jogo.cs" />
-    <None Include="Interfaces\IJogoRepository.cs" />
+    <None Include="Entities\Carta.cs" />
+    <None Include="Interfaces\ICartasRepository.cs" />
   </ItemGroup>
 </Project>
